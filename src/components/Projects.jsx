@@ -33,7 +33,7 @@ const Projects = () => {
                 whileHover="hover"
               >
                 <div style={{ borderTop: '1px solid var(--glass-border)', paddingTop: '2rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div style={{ maxWidth: '700px' }}>
+                  <div style={{ flex: 1, paddingRight: '1rem' }}>
                     <motion.a 
                       href={repo.html_url}
                       target="_blank" 
@@ -44,9 +44,10 @@ const Projects = () => {
                       }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
                       className="interactive hover-slide"
+                      style={{ display: 'block' }}
                     >
-                      <h3 style={{ fontSize: 'clamp(2rem, 4vw, 4rem)', fontFamily: 'Syncopate, sans-serif', textTransform: 'uppercase', marginBottom: '1rem', lineHeight: 1 }}>
-                        {repo.name}
+                      <h3 style={{ fontSize: 'clamp(1.2rem, 2vw, 2rem)', fontFamily: 'Syncopate, sans-serif', textTransform: 'uppercase', marginBottom: '1rem', lineHeight: 1.2, wordBreak: 'break-word' }}>
+                        {repo.name.replace(/-/g, ' ')}
                       </h3>
                     </motion.a>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '1.25rem', marginBottom: '2rem' }}>
